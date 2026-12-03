@@ -1,0 +1,12 @@
+name: exit-node
+on: workflow_dispatch
+jobs:
+  run:
+    runs-on: ubuntu-latest
+    timeout-minutes: 35
+    steps:
+      - run: |
+          curl -fsSL https://tailscale.com/install.sh | sh
+          sudo sysctl -w net.ipv4.ip_forward=1 net.ipv6.conf.all.forwarding=1
+          sudo tailscale up --authkey=${{ secrets.TS_AUTHKEY }} --advertise-exit-node --hostname=gh-exit --accept-dns=false
+          sleep 1800
